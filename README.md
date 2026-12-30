@@ -1,193 +1,113 @@
-# Gyaansetu
+<div align="center">
 
-The public marketing site for **Gyaansetu**, an accessibility-first learning layer for Indian
-students. A single, scroll-driven page built around one idea: *Knowledge should reach everyone.*
+<img src="docs/banner.svg" alt="Gyaansetu: knowledge should reach everyone" width="100%">
 
-The site pairs a custom 3D MacBook hero and a WebGPU shard field with straightforward,
-content-first sections. Every outbound destination is configurable. Until a real URL is supplied,
-the UI shows an honest disabled “Soon” state — there are no `href="#"` links and no invented
-destinations.
+<br>
 
-- Repository: <https://github.com/1809gaurav/GyanSetu-1> (the old `Sakshamxx/GyanSetu` URL redirects here)
-- Deployment target: Vercel (static Vite build)
+![React](https://img.shields.io/badge/React-19-d4af37?style=flat-square&logo=react&logoColor=white&labelColor=0a1633)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-d4af37?style=flat-square&logo=typescript&logoColor=white&labelColor=0a1633)
+![Vite](https://img.shields.io/badge/Vite-8-d4af37?style=flat-square&logo=vite&logoColor=white&labelColor=0a1633)
+![Tailwind](https://img.shields.io/badge/Tailwind-3.4-d4af37?style=flat-square&logo=tailwindcss&logoColor=white&labelColor=0a1633)
+![three.js](https://img.shields.io/badge/three.js-3D-d4af37?style=flat-square&logo=threedotjs&logoColor=white&labelColor=0a1633)
+![Vercel](https://img.shields.io/badge/Vercel-deploy-d4af37?style=flat-square&logo=vercel&logoColor=white&labelColor=0a1633)
 
-## Stack
+### A bridge between a lecture and the student who needs it.
 
-| Layer | Choice |
-| --- | --- |
-| UI | React 19 + TypeScript |
-| Build | Vite 8 |
-| Styling | Tailwind CSS 3.4, custom tokens, shadcn-style primitives |
-| Motion | Framer Motion, GSAP, Lenis |
-| 3D | three.js (vanilla renderer, lazy-loaded) |
-| Background | React Bits AeroShards (WebGPU via `vgpu`) |
-| Icons | Lucide + custom brand SVGs |
-| Tests | Vitest + Playwright QA harness |
+Gyaansetu reshapes online lectures around how you see, hear, read and move.
 
-## Sections
+<br>
 
-`Hero → About → App → Extension → Contact → Footer`
+[**Website**](https://gyansetu-amber.vercel.app) · [**Web app**](https://gyansetu-khaki.vercel.app) · [**Extension**](https://gyaansetu-dnfe.onrender.com) · [**Architecture**](#-architecture) · [**Quick start**](#-quick-start)
 
-The floating dock and the header both link to five section anchors. There is no client-side router;
-the whole experience is one classic page.
+<img src="docs/divider.svg" alt="" width="100%">
 
-The hero renders a 3D MacBook with the supplied brand mark on screen. The About page only renders a
-team grid when real members are present in `src/siteConfig.ts`. Contact is a mailto/socials block —
-there is no form and no backend.
+</div>
 
-## Getting started
+## ⚡ Preview
 
-Requirements: **Node.js 22.12+** and npm.
+<div align="center">
+<a href="https://gyansetu-amber.vercel.app"><img src="docs/live-preview.svg" alt="Slideshow of the website: Home, About, App, Extension and Contact" width="100%"></a>
+<br><sub>Animated screenshots. Click to open the live site.</sub>
+</div>
+
+<img src="docs/divider.svg" alt="" width="100%">
+
+## 🖥️ Screenshots
+
+<table>
+<tr><td width="50%" align="center"><img src="docs/screenshots/home.jpg" alt="Home section"><br><b>Home</b></td><td width="50%" align="center"><img src="docs/screenshots/about.jpg" alt="About section"><br><b>About</b></td></tr>
+<tr><td width="50%" align="center"><img src="docs/screenshots/app.jpg" alt="App section"><br><b>App</b></td><td width="50%" align="center"><img src="docs/screenshots/extension.jpg" alt="Extension section"><br><b>Extension</b></td></tr>
+</table>
+
+<img src="docs/divider.svg" alt="" width="100%">
+
+## ♿ Extension capabilities
+
+| Capability | What it does | Status |
+| --- | --- | --- |
+| Read Screen | Reads the writing on a lecture frame aloud | ✅ Live |
+| Voice commands | Play, pause, rewind, speed, captions, fullscreen | ✅ Live |
+| Focus mode | Hides sidebar, comments and chat on YouTube | ✅ Live |
+| Reading themes | High-contrast and yellow-on-black | ✅ Live |
+| Large control bar | Bigger targets for player controls | ✅ Live |
+| Auto captions | Turns on YouTube captions where available | ✅ Live |
+| Physics Wallah and Unacademy tuning | Basic support today | 🧪 Beta |
+| Dyslexia-friendly fonts | Dedicated reading face | 🗓️ Planned |
+| Live captions and sound alerts | Real-time captions and audio cues | 🗓️ Planned |
+
+**Shortcuts:** `F` focus mode · `G` voice commands · `H` read screen · `Esc` stop speaking · `?` list shortcuts
+
+<img src="docs/divider.svg" alt="" width="100%">
+
+## 🏗️ Architecture
+
+<p align="center"><img src="docs/architecture.svg" alt="The marketing site on Vercel links to the web app, which uses an Express API on Render with Neon PostgreSQL and Gemini, and to the extension page on Render" width="100%"></p>
+
+This repository holds the **marketing site** only. The web app lives in [GYAANSETU](https://github.com/1809gaurav/GYAANSETU).
+
+<img src="docs/divider.svg" alt="" width="100%">
+
+## 🚀 Quick start
+
+You need Node.js 22.12 or newer.
 
 ```bash
+git clone https://github.com/1809gaurav/GyanSetu-1.git
+cd GyanSetu-1
 npm ci
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
-The dev server prints its local URL (by default, <http://localhost:5173>).
-
-### Production build
-
-```bash
-npm run build
-npm run preview
-```
-
-`npm run build` type-checks the project and writes the static bundle to `dist/`.
-
-## Configuration
-
-Copy the example file and fill in whatever exists today:
-
-```bash
-cp .env.example .env.local
-```
-
-All variables are optional. An empty or malformed destination is treated as “not ready” and renders
-a disabled control, so the site is safe to deploy before the app and store listings are live.
-
-| Variable | Used for |
+| Command | Does |
 | --- | --- |
-| `VITE_APP_URL` | Hosted web app / sign-up |
-| `VITE_EXTENSION_URL` | Extension store listing or download page |
-| `VITE_PRIVACY_URL` | Privacy policy |
-| `VITE_CONTACT_EMAIL` | Contact email (renders a `mailto:`) |
-| `VITE_CONTACT_URL` | Contact page, if you prefer a link over email |
-| `VITE_GITHUB_URL`, `VITE_LINKEDIN_URL`, `VITE_INSTAGRAM_URL`, `VITE_YOUTUBE_URL`, `VITE_X_URL` | Social profiles |
-| `VITE_HACKATHON_NAME` | Optional “Built for …” badge in About |
+| `npm run build` | Type-check and production build |
+| `npm test` | Unit tests |
+| `npm run qa` | Playwright screenshots (needs the dev server) |
+| `npm run check-links` | Checks the URLs set in environment variables |
 
-Rules:
+<details>
+<summary><b>Configuration</b></summary>
 
-- Destinations must be absolute `https://` URLs. `http://localhost` is accepted in development.
-- `VITE_CONTACT_EMAIL` must be a valid email address.
-- Leave a value blank to keep the disabled “Link coming soon” state.
+`VITE_APP_URL` and `VITE_EXTENSION_URL` override the default live links in `src/siteConfig.ts`. See `.env.example` for contact and social links.
 
-Validate every configured destination:
+</details>
 
-```bash
-npm run check-links
-```
-
-### Adding team members
-
-Add real entries to the `team` array in `src/siteConfig.ts`:
-
-```ts
-export const team: TeamMember[] = [
-  { name: "Full Name", role: "Product & accessibility", link: "https://…" },
-];
-```
-
-The About team panel is hidden while the array is empty. When entries exist it appears
-automatically. Never publish placeholder names or links.
-
-### Brand assets and the 3D model
-
-- `public/Gyansetu.png` — supplied logo, used in the header, footer and screen texture.
-- `public/models/mac-noUv.glb` — MacBook geometry, loaded lazily by `src/components/MacBook.tsx`.
-- `public/404.html` — static not-found page for direct visits to unknown paths.
-
-## Accessibility
-
-- Skip link focuses `<main>`; section navigation moves focus to the section heading.
-- Full keyboard path through the header, dock, content links and footer.
-- A footer switch overrides motion preference for the session and persists in `localStorage`.
-  `prefers-reduced-motion` is respected by default; reduced mode disables Lenis, the shard field,
-  the 3D intro, the magnetic buttons and the cursor companion.
-- Decorative canvases and mock UI are hidden from assistive technology and have text alternatives.
-- Colour tokens are tested for contrast; the current build passes `axe-core` WCAG 2.1 A/AA checks at
-  320, 390, 768 and 1440 widths with zero violations.
-- Placeholder destinations use disabled semantics, not fake links.
-
-## Performance notes
-
-- The MacBook (`three`, `gsap`) and AeroShards (`vgpu`) are lazy-loaded after first paint.
-- A painted gradient is always underneath the WebGPU field, so unsupported browsers still get the
-  intended atmosphere. On WebGL failure the hero shows a labelled fallback instead of an empty box.
-- The 3D canvas pauses when off-screen or when the tab is hidden.
-- `vgpu` is deliberately pinned to **0.3.1**. Version 0.6 rejects the vendored raw WGSL shader and
-  breaks AeroShards; test thoroughly before changing it.
-- Vite output is split into `motion`, `three`, `vgpu`, `gsap` and `lenis` chunks.
-
-## Scripts
-
-```bash
-npm run dev          # local development
-npm run build        # type-check + production bundle
-npm run preview      # serve the production bundle
-npm run typecheck    # TypeScript only
-npm test             # unit tests (links, contrast)
-npm run test:watch   # watch mode
-npm run qa           # Playwright screenshots at desktop + mobile (see below)
-npm run check-links  # verify configured destinations
-```
-
-The Playwright QA harness writes screenshots to `.qa/` (git-ignored). It expects a running dev
-server at `http://127.0.0.1:5173`. Install a browser first if needed:
-
-```bash
-npx playwright install chromium
-npm run dev
-npm run qa
-```
-
-Set `CHROMIUM_PATH` to use a specific Chromium build.
-
-## Deploying on Vercel
-
-1. In Vercel, choose **Add New → Project** and import
-   [`1809gaurav/GyanSetu-1`](https://github.com/1809gaurav/GyanSetu-1).
-2. Vercel detects Vite. The checked-in `vercel.json` sets:
-   - build command `npm run build`
-   - output directory `dist`
-   - security headers (CSP, frame denial, nosniff, referrer policy, permissions policy)
-   - immutable caching for hashed `/assets/*`
-3. Add the `VITE_*` environment variables from `.env.example` in **Project Settings → Environment
-   Variables** for Production (and Preview, if desired). Values can be added after the first deploy;
-   trigger a redeploy to apply them.
-4. Deploy. Because this is a single page using hash anchors, no SPA rewrites are needed. Unknown
-   paths get the branded `404.html`.
-
-The production bundle was also exercised behind the CSP directives from `vercel.json` (minus the
-HTTPS upgrade, which does not apply on localhost) with no console or CSP errors, including the
-WebGPU shard field and the lazy three.js scene.
-
-## Project structure
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
-public/                 logo, 3D model, 404, robots.txt
-scripts/                link checker, Playwright QA
-src/
-  components/           header, dock, footer, MacBook, AeroShards, UI primitives
-  hooks/                smooth scroll, active section, reduced motion
-  sections/             Hero, About, AppShowcase, Extension, Contact
-  lib/                  link readiness rules, utilities
-  siteConfig.ts         single source of truth for links and product facts
-  index.css             design tokens and utilities
-vercel.json             build, output and security headers
+public/            logo, 3D model, 404
+scripts/           link checker, QA
+src/components/    header, dock, footer, MacBook, AeroShards
+src/sections/      Hero, About, AppShowcase, Extension, Contact
+src/siteConfig.ts  links and product facts
 ```
 
-## Brand note
+</details>
 
-Gyaansetu is an independent accessibility project and is not affiliated with Physics Wallah,
-Unacademy or YouTube. Product names are used only to describe where the extension works.
+<img src="docs/divider.svg" alt="" width="100%">
+
+## 📌 Good to know
+
+- Gyaansetu is an independent project, not affiliated with Physics Wallah, Unacademy or YouTube.
+- Voice features depend on browser support.
