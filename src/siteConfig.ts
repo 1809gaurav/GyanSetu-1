@@ -20,8 +20,8 @@ export type LinkKey =
   | "x";
 
 export const links: Record<LinkKey, string> = {
-  app: env(import.meta.env.VITE_APP_URL),
-  extension: env(import.meta.env.VITE_EXTENSION_URL),
+  app: env(import.meta.env.VITE_APP_URL) || "https://gyansetu-khaki.vercel.app/",
+extension: env(import.meta.env.VITE_EXTENSION_URL) || "https://gyaansetu-dnfe.onrender.com/",
   privacy: env(import.meta.env.VITE_PRIVACY_URL),
   github: env(import.meta.env.VITE_GITHUB_URL),
   linkedin: env(import.meta.env.VITE_LINKEDIN_URL),
